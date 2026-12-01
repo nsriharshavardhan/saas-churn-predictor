@@ -4,7 +4,7 @@
 
 **Live demo:** https://saas-churn-predictor.onrender.com · [API docs](https://saas-churn-predictor.onrender.com/docs) · [Model info](https://saas-churn-predictor.onrender.com/model-info)
 
-> Free-tier Render services sleep when idle, so the first request can take ~30–50 s to wake up.
+> **Note:** This service is hosted on Render and spins down when idle. A new request wakes up the resource, so please wait ~30–50 seconds for the first response.
 
 <!-- Add a screenshot of the scorer UI after deploying: docs/screenshot.png -->
 
@@ -18,7 +18,7 @@ contributing risk factors, and helps customer-success teams prioritise outreach.
 - **Cohort batch scoring.** `POST /predict/batch` scores up to 200 accounts at once and reports risk-band counts, average churn probability, and at-risk MRR (AUD).
 - **Model transparency.** `GET /model-info` exposes the model version, feature weights, risk-band thresholds, and validation metrics on a built-in benchmark set.
 - **Retention playbooks.** Every prediction maps its dominant risk signals to a concrete `recommended_action` (payment retry, support escalation, CSM onboarding check-in, or annual-plan offer).
-- **Delivery:** pytest suite, GitHub Actions CI (tests + Docker build), Dockerfile, and one-click `render.yaml`.
+- **Delivery:** pytest suite, GitHub Actions CI (tests + Docker build), and Dockerfile.
 
 ## API
 
@@ -47,8 +47,3 @@ pip install -r requirements.txt
 python -m pytest -q
 uvicorn app.main:app --reload   # open http://127.0.0.1:8000
 ```
-
-## Deploy (Render free tier)
-
-1. Sign in to [Render](https://render.com) with GitHub, then choose **New → Blueprint** and pick this repo.
-2. Render reads `render.yaml` and deploys. In the UI at `/`, check that the **High-risk account** preset returns `HIGH`.
